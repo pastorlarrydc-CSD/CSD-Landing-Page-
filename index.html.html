@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSD - Girls Flag Football College Recruiting Intelligence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1F4E79;
+            --primary-dark: #0d2847;
+            --accent: #FF6B35;
+            --accent-light: #FF8C5A;
+            --success: #4CAF50;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+            --border: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 0.5rem;
+        }
+
+        header .tagline {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            font-style: italic;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            padding: 4rem 0;
+        }
+
+        .hero-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.8rem;
+            font-weight: 500;
+        }
+
+        .cta-banner {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.2);
+        }
+
+        .cta-banner h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+            font-weight: 800;
+        }
+
+        .cta-banner p {
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .features {
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            border-left: 6px solid var(--accent);
+            margin: 3rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .features h3 {
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            min-width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-content h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .feature-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .pricing-section {
+            margin: 4rem 0;
+            padding: 3rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .pricing-section h3 {
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .price-card {
+            background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .price-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .price-card.featured {
+            border: 3px solid var(--accent);
+            transform: scale(1.05);
+        }
+
+        .price-card h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .price-amount {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .price-period {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-users {
+            background: var(--bg-light);
+            padding: 0.8rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .price-features {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-features li {
+            list-style: none;
+            padding: 0.5rem 0;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .price-features li:before {
+            content: "✓ ";
+            color: var(--accent);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .sample-athletes {
+            margin: 4rem 0;
+            padding: 3rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .sample-athletes h3 {
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .athlete-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .athlete-card {
+            background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .athlete-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .athlete-name {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+            font-size: 0.95rem;
+        }
+
+        .athlete-position {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .athlete-school {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 0.6rem;
+        }
+
+        .athlete-class {
+            font-size: 0.75rem;
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 3px;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .form-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 12px;
+            margin: 4rem 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .form-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .form-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 8px;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.85rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .guarantee {
+            text-align: center;
+            padding: 2rem;
+            background: #f5f5f5;
+            border-radius: 8px;
+            margin-top: 2rem;
+            border: 2px solid var(--border);
+        }
+
+        .guarantee-item {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+
+        .guarantee-item strong {
+            color: var(--success);
+        }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        footer h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        footer a {
+            color: var(--accent-light);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .success-message {
+            display: none;
+            background: var(--success);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            text-align: center;
+            margin: 2rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .price-card.featured {
+                transform: scale(1);
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .form-section {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>COLLEGIATE SPORTS DATA</h1>
+        <p>Girls Flag Football Recruiting Intelligence</p>
+        <div class="tagline">Annual Access - Full Recruiting Season Coverage</div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <div class="hero-text">
+                <h2>Build Your Recruiting Pipeline Faster</h2>
+                <p>Access 1,675 elite girls flag football athletes from Florida, Tennessee, and Illinois—Class of 2026. Complete with verified film, measurables, and contact information. One annual price covers your entire recruiting season.</p>
+                
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-number">1,675</span>
+                        <span class="stat-label">2026 Athletes</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">290+</span>
+                        <span class="stat-label">Hudl Films</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">States</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: white; border-radius: 12px; padding: 2.5rem; border-left: 6px solid var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem; font-size: 1.5rem;">Coverage by State</h3>
+                <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--border);">
+                    <div style="font-weight: 700; color: var(--primary); margin-bottom: 0.3rem;">Florida</div>
+                    <div style="color: var(--text-light); font-size: 0.95rem;">534 athletes | 77 schools</div>
+                </div>
+                <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--border);">
+                    <div style="font-weight: 700; color: var(--primary); margin-bottom: 0.3rem;">Tennessee</div>
+                    <div style="color: var(--text-light); font-size: 0.95rem;">569 athletes | 114 schools</div>
+                </div>
+                <div>
+                    <div style="font-weight: 700; color: var(--primary); margin-bottom: 0.3rem;">Illinois</div>
+                    <div style="color: var(--text-light); font-size: 0.95rem;">572 athletes | 74 schools</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="cta-banner">
+            <h3>30-Day Free Trial - No Credit Card Required</h3>
+            <p>See how CSD streamlines your recruiting pipeline. Full access, zero risk.</p>
+        </div>
+
+        <section class="features">
+            <h3>What You Get</h3>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🎥</div>
+                    <div class="feature-content">
+                        <h4>Verified Film Links</h4>
+                        <p>Direct Hudl profiles for 290+ athletes. Watch and evaluate instantly. No dead ends.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-content">
+                        <h4>Complete Measurables</h4>
+                        <p>Height, weight, position data, jersey numbers for every athlete in our database.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-content">
+                        <h4>Direct Contact Info</h4>
+                        <p>Email addresses and phone numbers to reach athletes and coaches directly.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔍</div>
+                    <div class="feature-content">
+                        <h4>Advanced Search</h4>
+                        <p>Filter by position, height, weight, state, class year. Find your targets instantly.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-content">
+                        <h4>Year-Round Updates</h4>
+                        <p>New athletes and film links added throughout the recruiting season.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💼</div>
+                    <div class="feature-content">
+                        <h4>Recruiting Edge</h4>
+                        <p>Find overlooked talent before other programs. Discover athletes in smaller markets.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sample-athletes">
+            <h3>Sample Athletes (Class of 2026)</h3>
+            <p style="color: var(--text-light); margin-bottom: 1.5rem;">Here are just a few of the elite athletes in our database:</p>
+            
+            <div class="athlete-grid">
+                <div class="athlete-card">
+                    <div class="athlete-name">Makayla Bell</div>
+                    <div class="athlete-position">WR</div>
+                    <div class="athlete-school">Apoka HS (FL)</div>
+                    <div class="athlete-class">2026</div>
+                </div>
+                <div class="athlete-card">
+                    <div class="athlete-name">Angelina Quiñones</div>
+                    <div class="athlete-position">WR</div>
+                    <div class="athlete-school">Auburndale HS (FL)</div>
+                    <div class="athlete-class">2026</div>
+                </div>
+                <div class="athlete-card">
+                    <div class="athlete-name">Diani Delgado</div>
+                    <div class="athlete-position">RB</div>
+                    <div class="athlete-school">Auburndale HS (FL)</div>
+                    <div class="athlete-class">2026</div>
+                </div>
+                <div class="athlete-card">
+                    <div class="athlete-name">Laniyha Brown</div>
+                    <div class="athlete-position">CB</div>
+                    <div class="athlete-school">Auburndale HS (FL)</div>
+                    <div class="athlete-class">2026</div>
+                </div>
+                <div class="athlete-card">
+                    <div class="athlete-name">Jatasha Blaine</div>
+                    <div class="athlete-position">QB</div>
+                    <div class="athlete-school">Auburndale HS (FL)</div>
+                    <div class="athlete-class">2026</div>
+                </div>
+                <div class="athlete-card">
+                    <div class="athlete-name">Kaila Pierce</div>
+                    <div class="athlete-position">QB</div>
+                    <div class="athlete-school">Bartram Trail HS (FL)</div>
+                    <div class="athlete-class">2026</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing-section">
+            <h3>Annual Pricing Tiers</h3>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 3rem; font-size: 1.05rem;">
+                Choose the right plan for your program. One annual payment covers your entire recruiting season.
+            </p>
+
+            <div class="pricing-grid">
+                <!-- Tier 1 -->
+                <div class="price-card">
+                    <h4>Individual Coach</h4>
+                    <div class="price-amount">$499</div>
+                    <div class="price-period">per year • 1 user</div>
+                    <div class="price-users">Perfect for: Assistants & Position Coaches</div>
+                    <ul class="price-features">
+                        <li>Full database access</li>
+                        <li>1,675+ athletes</li>
+                        <li>290+ Hudl films</li>
+                        <li>Search all positions</li>
+                        <li>Direct contact info</li>
+                        <li>Weekly updates</li>
+                    </ul>
+                </div>
+
+                <!-- Tier 2 (Featured) -->
+                <div class="price-card featured">
+                    <h4>Head Coach/Program</h4>
+                    <div class="price-amount">$999</div>
+                    <div class="price-period">per year • 3-5 users</div>
+                    <div class="price-users">Perfect for: Head Coaches & Programs</div>
+                    <ul class="price-features">
+                        <li>Everything in Tier 1</li>
+                        <li>Team member logins</li>
+                        <li>Shared database</li>
+                        <li>Custom filters</li>
+                        <li>Monthly reports</li>
+                        <li>Priority support</li>
+                    </ul>
+                </div>
+
+                <!-- Tier 3 -->
+                <div class="price-card">
+                    <h4>Enterprise</h4>
+                    <div class="price-amount">$1,999</div>
+                    <div class="price-period">per year • unlimited users</div>
+                    <div class="price-users">Perfect for: Multi-School Groups</div>
+                    <ul class="price-features">
+                        <li>Everything in Tier 2</li>
+                        <li>Unlimited logins</li>
+                        <li>All regional data</li>
+                        <li>API access</li>
+                        <li>Strategy calls</li>
+                        <li>Dedicated support</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem; padding: 2rem; background: var(--bg-light); border-radius: 8px;">
+                <h4 style="color: var(--primary); margin-bottom: 1rem;">Why Annual?</h4>
+                <p style="color: var(--text-light); margin-bottom: 1rem;">
+                    College coaches prefer annual pricing because it matches your recruiting budget, provides full season coverage without interruption, and locks in one predictable cost.
+                </p>
+                <p style="color: var(--text-dark); font-weight: 600;">
+                    Your $499 annual investment = $41/month equivalent for unlimited recruiting season access
+                </p>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Get Your 30-Day Free Trial</h2>
+            <p>Full access. No credit card. No obligation. See how CSD transforms your recruiting.</p>
+            
+            <div class="form-container">
+                <form id="trialForm">
+                    <div class="form-group">
+                        <label for="name">Your Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Coach John Smith">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="school">Your Program *</label>
+                        <input type="text" id="school" name="school" required placeholder="e.g., State University">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="coach@university.edu">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="role">Your Role *</label>
+                        <select id="role" name="role" required>
+                            <option value="">-- Select --</option>
+                            <option value="Head Coach">Head Coach</option>
+                            <option value="Recruiting Coordinator">Recruiting Coordinator</option>
+                            <option value="Position Coach">Position Coach</option>
+                            <option value="Assistant Coach">Assistant Coach</option>
+                            <option value="Director of Athletics">Director of Athletics</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Start Your Free Trial</button>
+
+                    <div class="guarantee">
+                        <div class="guarantee-item"><strong>✓</strong> 30 days free access</div>
+                        <div class="guarantee-item"><strong>✓</strong> No credit card required</div>
+                        <div class="guarantee-item"><strong>✓</strong> Full database included</div>
+                        <div class="guarantee-item"><strong>✓</strong> Cancel anytime</div>
+                    </div>
+                </form>
+
+                <div class="success-message" id="successMessage">
+                    <h3>✓ Success!</h3>
+                    <p>Check your email for your free trial access details. You'll have instant access to 1,675 athletes with complete recruiting data.</p>
+                    <p style="margin-top: 1rem; font-size: 0.95rem; opacity: 0.9;">Expect an email within 24 hours with your login credentials and getting started guide.</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="padding: 4rem 0; text-align: center;">
+            <h3 style="color: var(--primary); margin-bottom: 2.5rem; font-size: 2rem;">Why College Coaches Choose CSD</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                <div style="padding: 2.5rem; background: white; border-radius: 8px; border: 2px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                    <div style="font-size: 3rem; color: var(--accent); margin-bottom: 1rem;">⏱️</div>
+                    <h4 style="color: var(--primary); margin-bottom: 1rem; font-size: 1.2rem;">Save Time</h4>
+                    <p style="color: var(--text-light); font-size: 0.95rem;">Find prospects in minutes instead of hours. Get your recruiting list faster than other programs.</p>
+                </div>
+                <div style="padding: 2.5rem; background: white; border-radius: 8px; border: 2px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                    <div style="font-size: 3rem; color: var(--accent); margin-bottom: 1rem;">🎬</div>
+                    <h4 style="color: var(--primary); margin-bottom: 1rem; font-size: 1.2rem;">Watch Film Instantly</h4>
+                    <p style="color: var(--text-light); font-size: 0.95rem;">Direct Hudl links. No hunting. No dead ends. Evaluate film in seconds.</p>
+                </div>
+                <div style="padding: 2.5rem; background: white; border-radius: 8px; border: 2px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                    <div style="font-size: 3rem; color: var(--accent); margin-bottom: 1rem;">💰</div>
+                    <h4 style="color: var(--primary); margin-bottom: 1rem; font-size: 1.2rem;">Fixed Annual Cost</h4>
+                    <p style="color: var(--text-light); font-size: 0.95rem;">One annual price. No monthly surprises. Plan your recruiting budget with confidence.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <h3>COLLEGIATE SPORTS DATA</h3>
+        <p>Helping College Coaches Build Winning Recruiting Programs</p>
+        <p style="margin-top: 1.5rem; font-size: 0.95rem;">
+            Contact: <a href="mailto:recruiting@collegiatesportsdata.com">recruiting@collegiatesportsdata.com</a>
+        </p>
+        <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 1rem;">
+            &copy; 2026 Collegiate Sports Data. All rights reserved.
+        </p>
+    </footer>
+
+    <script>
+        document.getElementById('trialForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                timestamp: new Date().toLocaleString(),
+                name: document.getElementById('name').value,
+                school: document.getElementById('school').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                role: document.getElementById('role').value,
+                source: 'College Coaches Landing Page - Annual Pricing'
+            };
+            
+            console.log('Form Data:', formData);
+            
+            // Send to Google Sheets
+            const googleSheetUrl = 'https://script.google.com/macros/s/AKfycbxuxrukYRQOWCGzBVNZ_lnk8qRVIgVHVySdGDJIfoGcO_UtL0RhjTLa6crEi0dfbPt9Tg/exec';
+            
+            fetch(googleSheetUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => {
+                document.getElementById('trialForm').style.display = 'none';
+                document.getElementById('successMessage').classList.add('show');
+                alert(`Welcome Coach ${formData.name}!\n\nI'll send your trial access details to ${formData.email} within 24 hours.\n\nThanks for joining CSD!`);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('trialForm').style.display = 'none';
+                document.getElementById('successMessage').classList.add('show');
+                alert(`Welcome Coach ${formData.name}!\n\nCheck your email for trial access details.`);
+            });
+        });
+    </script>
+</body>
+</html>
